@@ -127,7 +127,7 @@ function formulario(uno) {
       <div class="ch">
         <div>
           <h3>${edicion ? 'Actualizar usuario' : 'Crear usuario'}</h3>
-          <p class="sub">${edicion ? 'Editando la identificación ' + uno.id : 'Queda guardado en este navegador'}</p>
+          <p class="sub">${edicion ? 'Editando la identificación ' + uno.id : 'Los datos quedan guardados en este navegador'}</p>
         </div>
       </div>
 
@@ -136,22 +136,33 @@ function formulario(uno) {
 
       <form id="form-crear" novalidate>
         <div class="grid2">
-          ${campo('dato-id', 'Identificación', 'type="text" inputmode="numeric" autocomplete="off" placeholder="1020345876"')}
-          ${campo('dato-telefono', 'Teléfono', 'type="tel" inputmode="tel" autocomplete="off" placeholder="300 555 1122"')}
+          ${campo('dato-id', 'Identificación', 'type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 1020345876"')}
+          ${campo('dato-telefono', 'Teléfono', 'type="tel" inputmode="tel" autocomplete="off" placeholder="Ej: 300 555 1122"')}
         </div>
-        ${campo('dato-nombre', 'Nombre completo', 'type="text" autocomplete="name" placeholder="Ana María Torres"')}
-        ${campo('dato-correo', 'Correo electrónico', 'type="email" autocomplete="off" placeholder="ana.torres@acme.edu"', '<i class="ic mail"></i>')}
+        ${campo('dato-nombre', 'Nombre completo', 'type="text" autocomplete="name" placeholder="Ej: Ana María Torres"')}
+        ${campo('dato-fecha', 'Fecha de nacimiento', 'type="text" autocomplete="name" placeholder="Ej: 11/08/2008"')}
+        ${campo('dato-correo', 'Correo electrónico', 'type="email" autocomplete="off" placeholder=" Ej: ana.torres@acme.edu"', '<i class="ic mail"></i>')}
         <div class="field">
           <label for="dato-cargo">Cargo</label>
           <select id="dato-cargo" name="dato-cargo">
+            <option></option>
             <option>Administrativo</option>
             <option>Docente</option>
+            <option>Estudiante</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dato-genero">Genero</label>
+          <select id="dato-genero" name="dato-genero">
+            <option></option>
+            <option>Masculino</option>
+            <option>Femenino</option>
           </select>
         </div>
         ${campo('dato-clave', 'Contraseña', `type="password" autocomplete="${edicion ? 'off' : 'new-password'}"${edicion ? ' placeholder="Sin cambios"' : ''}`)}
         <p class="hint">${edicion
           ? 'Si no escribes nada aquí, la contraseña sigue siendo la misma.'
-          : 'Con esa contraseña entra al panel, así que debe tener al menos 6 caracteres.'}</p>
+          : 'La contraseña debe tener al menos 6 caracteres.'}</p>
         <div class="btnrow">
           <button class="btn pri" type="submit">${edicion ? 'Actualizar usuario' : 'Guardar usuario'}</button>
           ${edicion ? '<button class="btn sec" type="button" id="cancelar-edicion">Cancelar</button>' : ''}
