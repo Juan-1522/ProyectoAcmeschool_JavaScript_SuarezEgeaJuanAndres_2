@@ -200,7 +200,6 @@ Acme.vistas = Acme.vistas || {};
           <form id="form-pub" novalidate>
             <div class="grid2">
               ${campoPub('dato-id', 'Identificación', 'type="text" inputmode="numeric" autocomplete="off" placeholder="1020345876"')}
-              ${campoPub('dato-nombre', 'Nombre completo', 'type="text" autocomplete="name" placeholder="Ana María Torres"')}
             </div>
             <p class="hint">Sin cuenta ni contraseña: este módulo es abierto.</p>
             <div class="btnrow pubfoot">
